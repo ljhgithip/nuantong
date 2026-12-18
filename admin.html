@@ -7,6 +7,7 @@
   <meta name="description" content="暖邻通政府端管理后台：汇总社区问题数据、状态占比、分类分布与问题总表。" />
   <meta name="theme-color" content="#C8161D" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%9D%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -43,8 +44,8 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="面包屑导航">
           <a href="index.html">首页</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">政府视角</span>
+          <span aria-hidden="true">&gt;</span>
+          <span aria-current="page">政府管理后台</span>
         </nav>
         <span class="admin-badge">政府端 · 本地演示数据</span>
         <h1>政府管理后台</h1>
@@ -55,37 +56,40 @@
     <section class="admin">
       <div class="container">
         <!-- 统计卡片 -->
-        <div class="admin-stats">
-          <article class="admin-stat">
-            <span class="admin-stat-label">累计上报</span>
-            <strong class="admin-stat-value" data-stat="total">0</strong>
-            <span class="admin-stat-note" data-note="total">全部问题</span>
-          </article>
+        <section class="admin-block admin-kpi">
+          <h2 class="admin-block-title">关键指标 <small>实时统计</small></h2>
+          <div class="admin-stats">
+            <article class="admin-stat">
+              <span class="admin-stat-label">累计上报</span>
+              <strong class="admin-stat-value" data-stat="total">0</strong>
+              <span class="admin-stat-note" data-note="total">全部问题</span>
+            </article>
 
-          <article class="admin-stat admin-stat--pending">
-            <span class="admin-stat-label">待认领</span>
-            <strong class="admin-stat-value" data-stat="pending">0</strong>
-            <span class="admin-stat-note">等待热心人认领</span>
-          </article>
+            <article class="admin-stat admin-stat--pending">
+              <span class="admin-stat-label">待认领</span>
+              <strong class="admin-stat-value" data-stat="pending">0</strong>
+              <span class="admin-stat-note">等待热心人认领</span>
+            </article>
 
-          <article class="admin-stat admin-stat--claimed">
-            <span class="admin-stat-label">处理中</span>
-            <strong class="admin-stat-value" data-stat="claimed">0</strong>
-            <span class="admin-stat-note">已认领处理中</span>
-          </article>
+            <article class="admin-stat admin-stat--claimed">
+              <span class="admin-stat-label">处理中</span>
+              <strong class="admin-stat-value" data-stat="claimed">0</strong>
+              <span class="admin-stat-note">已认领处理中</span>
+            </article>
 
-          <article class="admin-stat admin-stat--resolved">
-            <span class="admin-stat-label">已解决</span>
-            <strong class="admin-stat-value" data-stat="resolved">0</strong>
-            <span class="admin-stat-note">已处理完成</span>
-          </article>
+            <article class="admin-stat admin-stat--resolved">
+              <span class="admin-stat-label">已解决</span>
+              <strong class="admin-stat-value" data-stat="resolved">0</strong>
+              <span class="admin-stat-note">已处理完成</span>
+            </article>
 
-          <article class="admin-stat admin-stat--rate">
-            <span class="admin-stat-label">解决率</span>
-            <strong class="admin-stat-value" data-stat="rate">0%</strong>
-            <span class="admin-stat-note">已解决 / 全部问题</span>
-          </article>
-        </div>
+            <article class="admin-stat admin-stat--rate">
+              <span class="admin-stat-label">解决率</span>
+              <strong class="admin-stat-value" data-stat="rate">0%</strong>
+              <span class="admin-stat-note admin-stat-formula" id="rateFormula">已解决(0) / 全部(0) = 0%</span>
+            </article>
+          </div>
+        </section>
 
         <!-- 图表 -->
         <div class="admin-charts">
@@ -108,14 +112,40 @@
           </section>
         </div>
 
+        <!-- 热心市民榜 -->
+        <section class="admin-block admin-honor">
+          <div class="admin-table-head">
+            <div>
+              <h2>热心市民榜</h2>
+              <p>按获赞与解决贡献排行，展示 TOP3</p>
+            </div>
+          </div>
+          <ol class="honor-list" data-honor-board></ol>
+        </section>
+
         <!-- 问题总表 -->
         <section class="admin-table-card">
           <div class="admin-table-head">
             <div>
               <h2>问题总表</h2>
-              <p id="tableMeta">共 0 条问题 · 按上报时间倒序</p>
+              <p id="tableMeta">共 0 条匹配记录</p>
             </div>
-            <button class="btn btn-light btn-sm" id="resetDemoBtn" type="button">重置演示数据</button>
+            <div class="admin-table-actions">
+              <button class="btn btn-light btn-sm" id="exportCsvBtn" type="button">导出 CSV</button>
+              <button class="btn btn-light btn-sm" id="resetDemoBtn" type="button">重置演示数据</button>
+            </div>
+          </div>
+
+          <div class="admin-search">
+            <label class="visually-hidden" for="adminSearch">搜索问题</label>
+            <input
+              class="form-input admin-search-input"
+              id="adminSearch"
+              type="search"
+              placeholder="搜索标题 / 地点 / 上报人"
+              autocomplete="off"
+            />
+            <button class="btn btn-light btn-sm" id="searchClearBtn" type="button">清空</button>
           </div>
 
           <div class="admin-filter">
@@ -149,9 +179,17 @@
                 <th scope="col">分类</th>
                 <th scope="col">状态</th>
                 <th scope="col">地点</th>
-                <th scope="col">上报时间</th>
+                <th scope="col" aria-sort="descending">
+                  <button class="th-sort is-active" type="button" data-sort="createdAt">
+                    上报时间<span class="sort-arrow" aria-hidden="true">↓</span>
+                  </button>
+                </th>
                 <th scope="col">上报人</th>
-                <th scope="col">评论</th>
+                <th scope="col">
+                  <button class="th-sort" type="button" data-sort="comments">
+                    评论<span class="sort-arrow" aria-hidden="true">↕</span>
+                  </button>
+                </th>
                 <th scope="col">操作</th>
               </tr>
             </thead>
@@ -160,12 +198,23 @@
 
           <div class="empty-state admin-empty" id="adminEmpty" hidden>
             <span class="empty-emoji" aria-hidden="true">📋</span>
-            <p class="empty-title">暂无符合条件的问题</p>
+            <p class="empty-title">暂无匹配的问题工单</p>
           </div>
+
+          <nav class="pager" id="adminPager" aria-label="问题总表分页"></nav>
         </section>
       </div>
     </section>
   </main>
+
+  <!-- 工单详情弹窗 -->
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal-mask" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
 
   <!-- 页脚 -->
   <footer class="site-footer">
@@ -202,7 +251,7 @@
 
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> 暖邻通 · 公益社区服务</span>
-        <span>邻里守望，温暖同行</span>
+        <span>随手拍，暖邻里——让每个公共问题都被看见</span>
       </div>
     </div>
   </footer>
@@ -211,5 +260,6 @@
 
   <script src="js/data.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/widgets.js"></script>
 </body>
 </html>

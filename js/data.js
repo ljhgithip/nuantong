@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  var STORAGE_KEY = 'nuantong.issues.v1';
+  var STORAGE_KEY = 'nuantong.issues.v2';
 
   var STATUS = {
     PENDING: 'pending',
@@ -20,7 +20,7 @@
     resolved: '已解决'
   };
 
-  var CATEGORIES = ['占道经营', '设施损坏', '环境卫生', '安全隐患', '其他'];
+  var CATEGORIES = ['道路通行', '设施损坏', '环境卫生', '照明', '其它'];
 
   /* ---------- 工具 ---------- */
 
@@ -125,6 +125,7 @@
         location: '滨河公园北门 · 健身器材区',
         description: '太空漫步机右侧扶手晃得厉害，底座螺丝已经掉了一颗，早上晨练的老人还在照常使用，担心哪天扶手整个脱开摔到人。',
         status: STATUS.PENDING,
+        urgent: true,
         reporter: '赵师傅',
         claimer: null,
         createdAt: daysAgo(1, 7, 55),
@@ -181,6 +182,173 @@
             createdAt: daysAgo(1, 21, 10)
           }
         ]
+      },
+      {
+        id: 'NT-20251217-0007',
+        title: '新民路与育才路交叉口井盖破损下陷，露出半米深坑',
+        category: '道路通行',
+        location: '新民路与育才路交叉口 · 西北角非机动车道',
+        description: '井盖边缘碎裂，整块往下陷了十几厘米，坑里有积水，晚上骑车的人根本看不清。今早已经有一位外卖小哥在这儿摔了一跤，膝盖擦破一大片。',
+        status: STATUS.PENDING,
+        urgent: true,
+        reporter: '阿俊',
+        claimer: null,
+        createdAt: daysAgo(1, 6, 50),
+        resolvedAt: null,
+        beforePhoto: { emoji: '⚠️', tone: 'warn', label: '井盖破损下陷' },
+        afterPhoto: null,
+        supporters: 26,
+        comments: [
+          {
+            id: 'c-0007-1',
+            author: '外卖小哥',
+            role: '居民',
+            content: '就是我摔的……车筐都变形了，希望尽快围起来修一下。',
+            createdAt: daysAgo(1, 8, 5)
+          },
+          {
+            id: 'c-0007-2',
+            author: '阿俊',
+            role: '居民',
+            content: '先用共享单车围了个圈提醒，但晚上还是太危险。',
+            createdAt: daysAgo(1, 9, 30)
+          },
+          {
+            id: 'c-0007-3',
+            author: '社区网格员',
+            role: '热心人',
+            content: '已上报市政，今天下午会来先做临时围挡。',
+            createdAt: daysAgo(0, 10, 15)
+          }
+        ]
+      },
+      {
+        id: 'NT-20251216-0008',
+        title: '朝阳小区 5 号楼单元门口电动车飞线充电，电线横穿楼道',
+        category: '其它',
+        location: '朝阳小区 5 号楼 2 单元 · 一楼楼道口',
+        description: '三楼住户从窗户垂下一根插线板给电动车充电，电线就挂在单元门把手上，雨天还接着充。楼道里堆着纸箱，一旦短路整栋楼都危险。',
+        status: STATUS.CLAIMED,
+        urgent: true,
+        reporter: '吴大姐',
+        claimer: '物业电工 · 老潘',
+        createdAt: daysAgo(2, 20, 30),
+        resolvedAt: null,
+        beforePhoto: { emoji: '🔌', tone: 'warn', label: '飞线横穿楼道' },
+        afterPhoto: null,
+        supporters: 21,
+        comments: [
+          {
+            id: 'c-0008-1',
+            author: '老潘',
+            role: '工人',
+            content: '已在楼下装了集中充电桩，正在逐户劝撤飞线。',
+            createdAt: daysAgo(1, 11, 20)
+          },
+          {
+            id: 'c-0008-2',
+            author: '三楼住户',
+            role: '居民',
+            content: '充电桩能用就撤了，之前确实图方便，抱歉。',
+            createdAt: daysAgo(1, 19, 40)
+          }
+        ]
+      },
+      {
+        id: 'NT-20251215-0009',
+        title: '光明路夜市东段地面油污，雨天连滑倒两人',
+        category: '环境卫生',
+        location: '光明路夜市东段 · 烧烤摊集中区',
+        description: '几家烧烤摊把洗锅水直接泼在路面上，油污积了厚厚一层，下雨后像涂了油，昨晚有两位老人先后滑倒。',
+        status: STATUS.CLAIMED,
+        reporter: '郑师傅',
+        claimer: '市场监管 · 小唐',
+        createdAt: daysAgo(3, 22, 10),
+        resolvedAt: null,
+        beforePhoto: { emoji: '🛢️', tone: 'warn', label: '路面油污打滑' },
+        afterPhoto: null,
+        supporters: 8,
+        comments: [
+          {
+            id: 'c-0009-1',
+            author: '小唐',
+            role: '热心人',
+            content: '已约谈三家摊主，要求自备污水桶，明早安排冲洗。',
+            createdAt: daysAgo(2, 9, 5)
+          }
+        ]
+      },
+      {
+        id: 'NT-20251211-0010',
+        title: '实验小学后门路灯灯罩脱落，电线裸露悬在半空',
+        category: '照明',
+        location: '实验小学后门 · 学生接送通道',
+        description: '一盏路灯的灯罩被风刮掉，接线盒敞开，电线垂到离地一米多的地方。放学时孩子多，家长都绕着走，真怕有人碰到。',
+        status: STATUS.RESOLVED,
+        urgent: true,
+        reporter: '孙老师',
+        claimer: '路灯所 · 陈工',
+        createdAt: daysAgo(5, 16, 40),
+        resolvedAt: daysAgo(4, 10, 25),
+        beforePhoto: { emoji: '⚡', tone: 'warn', label: '灯罩脱落电线裸露' },
+        afterPhoto: { emoji: '💡', tone: 'good', label: '更换灯罩并固定线路' },
+        supporters: 37,
+        comments: [
+          {
+            id: 'c-0010-1',
+            author: '陈工',
+            role: '工人',
+            content: '已断电更换灯罩，裸露线头做了绝缘处理，晚上已恢复照明。',
+            createdAt: daysAgo(4, 11, 0)
+          },
+          {
+            id: 'c-0010-2',
+            author: '家长群代表',
+            role: '居民',
+            content: '今天接孩子特意看了一眼，处理得很干净，谢谢！',
+            createdAt: daysAgo(4, 17, 35)
+          }
+        ]
+      },
+      {
+        id: 'NT-20251210-0011',
+        title: '人民公园东门长椅木板断裂，钉子翘起划伤人',
+        category: '设施损坏',
+        location: '人民公园东门 · 沿湖步道第三张长椅',
+        description: '长椅中间两块木板断了，露出三四颗翘起的钉子，昨天有位大爷坐下时被划破了裤子，腿上也有道红印。',
+        status: STATUS.RESOLVED,
+        reporter: '冯大爷',
+        claimer: '园林养护 · 老马',
+        createdAt: daysAgo(6, 9, 20),
+        resolvedAt: daysAgo(3, 14, 10),
+        beforePhoto: { emoji: '🪑', tone: 'warn', label: '木板断裂钉子外露' },
+        afterPhoto: { emoji: '🌳', tone: 'good', label: '更换新木板并打磨' },
+        supporters: 15,
+        comments: [
+          {
+            id: 'c-0011-1',
+            author: '老马',
+            role: '工人',
+            content: '整条长椅换了新木条，钉子全部沉头处理，顺手把旁边两张也检查了。',
+            createdAt: daysAgo(3, 15, 0)
+          }
+        ]
+      },
+      {
+        id: 'NT-20251217-0012',
+        title: '老槐树巷 7 号院墙外建筑垃圾堆了两周，占了半条巷子',
+        category: '环境卫生',
+        location: '老槐树巷 7 号院 · 西侧围墙外',
+        description: '装修队把碎砖、水泥块和旧木板堆在墙外，起初说三天就清，现在两周了越堆越多。巷子本来就窄，推车和轮椅都过不去。',
+        status: STATUS.PENDING,
+        reporter: '许同学',
+        claimer: null,
+        createdAt: daysAgo(2, 8, 15),
+        resolvedAt: null,
+        beforePhoto: { emoji: '🧱', tone: 'warn', label: '建筑垃圾占道' },
+        afterPhoto: null,
+        supporters: 6,
+        comments: []
       }
     ];
   }

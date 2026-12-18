@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>暖邻通 · 随手拍，暖邻里</title>
+  <title>首页 · 暖邻通</title>
   <meta name="description" content="暖邻通是公益性质的社区公共服务平台：拍照上报公共区域问题，热心人与维修工人认领解决，政府端查看督办。" />
   <meta name="theme-color" content="#C8161D" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%9D%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -122,6 +123,17 @@
         </div>
       </div>
     </section>
+
+    <!-- 热心市民榜 -->
+    <section class="honor">
+      <div class="container">
+        <div class="section-head">
+          <h2>热心市民榜</h2>
+          <p>按获赞与解决贡献排行，谢谢每一位搭把手的邻居</p>
+        </div>
+        <ol class="honor-list" data-honor-board></ol>
+      </div>
+    </section>
   </main>
 
   <!-- 页脚 -->
@@ -159,7 +171,7 @@
 
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> 暖邻通 · 公益社区服务</span>
-        <span>邻里守望，温暖同行</span>
+        <span>随手拍，暖邻里——让每个公共问题都被看见</span>
       </div>
     </div>
   </footer>
@@ -168,5 +180,6 @@
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/widgets.js"></script>
 </body>
 </html>
