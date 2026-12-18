@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暖邻通 · 随手拍，暖邻里</title>
+  <meta name="description" content="暖邻通是公益性质的社区公共服务平台：拍照上报公共区域问题，热心人与维修工人认领解决，政府端查看督办。" />
+  <meta name="theme-color" content="#C8161D" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="暖邻通首页">
+        <span class="logo-mark">暖</span>
+        <span class="logo-text">
+          暖邻通
+          <small>社区公共服务</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主导航">
+        <a class="nav-link is-active" href="index.html" aria-current="page">首页</a>
+        <a class="nav-link" href="page-square.html">问题广场</a>
+        <a class="nav-link" href="report.html">我要上报</a>
+        <a class="nav-link nav-link--outline" href="admin.html">政府视角</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-badge"><i class="dot"></i>公益 · 免费 · 邻里互助</span>
+          <h1 class="hero-title">
+            随手拍，暖邻里
+            <span>——让每个公共问题都被看见</span>
+          </h1>
+          <p class="hero-desc">
+            占道经营、路灯不亮、垃圾堆积……拍一张照片就能上报。热心街坊和维修师傅来认领解决，政府端全程督办，让社区里的小事也有回应。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent btn-lg" href="report.html">立即上报</a>
+            <a class="btn btn-ghost btn-lg" href="page-square.html">浏览问题</a>
+          </div>
+          <ul class="hero-points">
+            <li>拍照即报</li>
+            <li>邻里认领</li>
+            <li>结果可查</li>
+          </ul>
+        </div>
+
+        <aside class="hero-preview" aria-hidden="true">
+          <div class="preview-card">
+            <div class="preview-head">
+              <span class="preview-tag">已解决</span>
+              <span class="preview-time">2 小时前</span>
+            </div>
+            <h2 class="preview-title">建设路口共享单车占道</h2>
+            <p class="preview-desc">人行道被单车挤得只剩半米，老人推车过不去。</p>
+            <div class="preview-photos">
+              <figure class="preview-figure">
+                <div class="photo photo--warn">🛵</div>
+                <figcaption>解决前</figcaption>
+              </figure>
+              <span class="preview-arrow">→</span>
+              <figure class="preview-figure">
+                <div class="photo photo--good">🌿</div>
+                <figcaption>解决后</figcaption>
+              </figure>
+            </div>
+            <div class="preview-foot">
+              <span>热心人 · 阿峰 已认领</span>
+              <span class="preview-likes">👍 32</span>
+            </div>
+          </div>
+          <span class="preview-glow"></span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 数据概览 -->
+    <section class="stats">
+      <div class="container">
+        <div class="section-head">
+          <h2>社区数据概览</h2>
+          <p>数据保存在你的浏览器本地，随时可以查看</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon">📸</span>
+            <strong class="stat-value" data-stat="total">0</strong>
+            <span class="stat-label">累计上报问题</span>
+            <span class="stat-note" data-note="total">近 7 天新增 0 条</span>
+          </article>
+
+          <article class="stat-card stat-card--success">
+            <span class="stat-icon">✅</span>
+            <strong class="stat-value" data-stat="resolved">0</strong>
+            <span class="stat-label">已认领解决</span>
+            <span class="stat-note" data-note="resolved">解决率 0%</span>
+          </article>
+
+          <article class="stat-card stat-card--accent">
+            <span class="stat-icon">🤝</span>
+            <strong class="stat-value" data-stat="people">0</strong>
+            <span class="stat-label">热心参与人数</span>
+            <span class="stat-note" data-note="people">收到 0 条邻里留言</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo logo--footer">
+            <span class="logo-mark">暖</span>
+            <span class="logo-text">
+              暖邻通
+              <small>社区公共服务</small>
+            </span>
+          </div>
+          <p class="footer-desc">
+            一个公益性质的社区公共服务平台。居民拍照上报，热心人和工人认领解决，政府端查看督办，让公共问题有始有终。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>快速入口</h3>
+          <a href="index.html">首页</a>
+          <a href="page-square.html">问题广场</a>
+          <a href="report.html">我要上报</a>
+          <a href="admin.html">政府视角</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>关于平台</h3>
+          <p>纯公益 · 不收费</p>
+          <p>无需注册即可体验</p>
+          <p>数据仅存于本地浏览器</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 暖邻通 · 公益社区服务</span>
+        <span>邻里守望，温暖同行</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

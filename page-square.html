@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>问题广场 · 暖邻通</title>
+  <meta name="description" content="暖邻通问题广场：浏览社区公共问题，按状态和分类筛选，待认领、处理中、已解决一目了然。" />
+  <meta name="theme-color" content="#C8161D" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="暖邻通首页">
+        <span class="logo-mark">暖</span>
+        <span class="logo-text">
+          暖邻通
+          <small>社区公共服务</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link is-active" href="page-square.html" aria-current="page">问题广场</a>
+        <a class="nav-link" href="report.html">我要上报</a>
+        <a class="nav-link nav-link--outline" href="admin.html">政府视角</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 页头 -->
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">问题广场</span>
+        </nav>
+        <h1>问题广场</h1>
+        <p>你的一次随手拍，可能解决别人的大麻烦</p>
+      </div>
+    </section>
+
+    <!-- 筛选栏 -->
+    <section class="filter-bar" aria-label="问题筛选">
+      <div class="container">
+        <div class="filter-row">
+          <span class="filter-label">状态</span>
+          <div class="chip-group" id="statusFilters" role="group" aria-label="按状态筛选">
+            <button class="chip is-active" type="button" data-status="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-status="pending" aria-pressed="false">待认领</button>
+            <button class="chip" type="button" data-status="claimed" aria-pressed="false">处理中</button>
+            <button class="chip" type="button" data-status="resolved" aria-pressed="false">已解决</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">分类</span>
+          <div class="chip-group" id="categoryFilters" role="group" aria-label="按分类筛选">
+            <button class="chip is-active" type="button" data-category="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-category="road" aria-pressed="false">道路通行</button>
+            <button class="chip" type="button" data-category="facility" aria-pressed="false">设施损坏</button>
+            <button class="chip" type="button" data-category="clean" aria-pressed="false">环境卫生</button>
+            <button class="chip" type="button" data-category="light" aria-pressed="false">照明</button>
+            <button class="chip" type="button" data-category="other" aria-pressed="false">其它</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 问题列表 -->
+    <section class="square">
+      <div class="container">
+        <div class="result-meta">
+          <p id="resultMeta">共 0 条问题</p>
+          <span class="result-sort">按发布时间倒序</span>
+        </div>
+
+        <div class="issues-grid" id="issuesGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-emoji" aria-hidden="true">📭</span>
+          <p class="empty-title">暂无相关问题，快来上报第一条吧</p>
+          <a class="btn btn-primary" href="report.html">我要上报</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo logo--footer">
+            <span class="logo-mark">暖</span>
+            <span class="logo-text">
+              暖邻通
+              <small>社区公共服务</small>
+            </span>
+          </div>
+          <p class="footer-desc">
+            一个公益性质的社区公共服务平台。居民拍照上报，热心人和工人认领解决，政府端查看督办，让公共问题有始有终。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>快速入口</h3>
+          <a href="index.html">首页</a>
+          <a href="page-square.html">问题广场</a>
+          <a href="report.html">我要上报</a>
+          <a href="admin.html">政府视角</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>关于平台</h3>
+          <p>纯公益 · 不收费</p>
+          <p>无需注册即可体验</p>
+          <p>数据仅存于本地浏览器</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 暖邻通 · 公益社区服务</span>
+        <span>邻里守望，温暖同行</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/square.js"></script>
+</body>
+</html>

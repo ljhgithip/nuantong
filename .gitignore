@@ -1,0 +1,16 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 日志与临时文件
+*.log
+*.tmp
+
+# 本地预览产物
+__pycache__/
+
+# 工具自动生成的分享包
+.trae-html-share-packages/

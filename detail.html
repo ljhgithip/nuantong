@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>问题详情 · 暖邻通</title>
+  <meta name="description" content="暖邻通问题详情：查看现场照片、处理进度，认领问题、上传解决照片、给邻居点赞支持。" />
+  <meta name="theme-color" content="#C8161D" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="暖邻通首页">
+        <span class="logo-mark">暖</span>
+        <span class="logo-text">
+          暖邻通
+          <small>社区公共服务</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link is-active" href="page-square.html" aria-current="page">问题广场</a>
+        <a class="nav-link" href="report.html">我要上报</a>
+        <a class="nav-link nav-link--outline" href="admin.html">政府视角</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb detail-breadcrumb" aria-label="面包屑导航">
+        <a href="index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="page-square.html">问题广场</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">问题详情</span>
+      </nav>
+
+      <!-- 详情主体 -->
+      <div class="detail-layout" id="detailLayout" hidden>
+        <div class="detail-main">
+          <!-- 照片区 -->
+          <section class="detail-photos" aria-label="现场与解决照片">
+            <div class="compare-grid" id="photoCompare"></div>
+          </section>
+
+          <!-- 基本信息 -->
+          <section class="detail-info">
+            <div class="detail-tags" id="detailTags"></div>
+            <h1 class="detail-title" id="detailTitle"></h1>
+            <ul class="detail-meta" id="detailMeta"></ul>
+            <div class="detail-desc">
+              <h2>问题描述</h2>
+              <p id="detailDesc"></p>
+            </div>
+          </section>
+        </div>
+
+        <!-- 侧栏 -->
+        <aside class="detail-side">
+          <section class="side-card">
+            <h2 class="side-title">处理进度</h2>
+            <ol class="timeline" id="timeline"></ol>
+          </section>
+
+          <section class="side-card support-card">
+            <div class="support-info">
+              <strong class="support-count" id="supportCount">0</strong>
+              <span>位邻居支持了这个问题</span>
+            </div>
+            <button class="btn btn-light btn-block" id="supportBtn" type="button">👍 点赞支持</button>
+          </section>
+
+          <section class="side-card action-card">
+            <h2 class="side-title">一起搭把手</h2>
+            <div id="actionArea"></div>
+            <input class="visually-hidden" id="afterPhotoInput" type="file" accept="image/*" capture="environment" />
+          </section>
+        </aside>
+
+        <!-- 评论区 -->
+        <section class="detail-comments" aria-label="邻里留言">
+          <div class="comments-head">
+            <h2>邻里留言 <span id="commentCount">0</span></h2>
+          </div>
+
+          <ul class="comment-list" id="commentList"></ul>
+          <p class="comment-empty" id="commentEmpty">还没有留言，来说句话吧</p>
+
+          <form class="comment-form" id="commentForm">
+            <label class="visually-hidden" for="commentInput">写下你的留言</label>
+            <textarea
+              class="form-input comment-input"
+              id="commentInput"
+              rows="2"
+              maxlength="200"
+              placeholder="说点鼓励或补充信息，让问题更快解决"
+            ></textarea>
+            <button class="btn btn-primary" type="submit">发表评论</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- 问题不存在 -->
+      <div class="not-found" id="notFound" hidden>
+        <span class="empty-emoji" aria-hidden="true">🔍</span>
+        <h1>问题不存在</h1>
+        <p>这条问题可能已被删除，或者链接里的编号不正确。</p>
+        <a class="btn btn-primary" href="page-square.html">返回问题广场</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo logo--footer">
+            <span class="logo-mark">暖</span>
+            <span class="logo-text">
+              暖邻通
+              <small>社区公共服务</small>
+            </span>
+          </div>
+          <p class="footer-desc">
+            一个公益性质的社区公共服务平台。居民拍照上报，热心人和工人认领解决，政府端查看督办，让公共问题有始有终。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>快速入口</h3>
+          <a href="index.html">首页</a>
+          <a href="page-square.html">问题广场</a>
+          <a href="report.html">我要上报</a>
+          <a href="admin.html">政府视角</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>关于平台</h3>
+          <p>纯公益 · 不收费</p>
+          <p>无需注册即可体验</p>
+          <p>数据仅存于本地浏览器</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 暖邻通 · 公益社区服务</span>
+        <span>邻里守望，温暖同行</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

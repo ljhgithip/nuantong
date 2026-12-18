@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>政府管理后台 · 暖邻通</title>
+  <meta name="description" content="暖邻通政府端管理后台：汇总社区问题数据、状态占比、分类分布与问题总表。" />
+  <meta name="theme-color" content="#C8161D" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="暖邻通首页">
+        <span class="logo-mark">暖</span>
+        <span class="logo-text">
+          暖邻通
+          <small>社区公共服务</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="page-square.html">问题广场</a>
+        <a class="nav-link" href="report.html">我要上报</a>
+        <a class="nav-link nav-link--outline is-active" href="admin.html" aria-current="page">政府视角</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 页头 -->
+    <section class="page-head admin-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">政府视角</span>
+        </nav>
+        <span class="admin-badge">政府端 · 本地演示数据</span>
+        <h1>政府管理后台</h1>
+        <p>汇总社区问题数据，查看处理进度与分类分布</p>
+      </div>
+    </section>
+
+    <section class="admin">
+      <div class="container">
+        <!-- 统计卡片 -->
+        <div class="admin-stats">
+          <article class="admin-stat">
+            <span class="admin-stat-label">累计上报</span>
+            <strong class="admin-stat-value" data-stat="total">0</strong>
+            <span class="admin-stat-note" data-note="total">全部问题</span>
+          </article>
+
+          <article class="admin-stat admin-stat--pending">
+            <span class="admin-stat-label">待认领</span>
+            <strong class="admin-stat-value" data-stat="pending">0</strong>
+            <span class="admin-stat-note">等待热心人认领</span>
+          </article>
+
+          <article class="admin-stat admin-stat--claimed">
+            <span class="admin-stat-label">处理中</span>
+            <strong class="admin-stat-value" data-stat="claimed">0</strong>
+            <span class="admin-stat-note">已认领处理中</span>
+          </article>
+
+          <article class="admin-stat admin-stat--resolved">
+            <span class="admin-stat-label">已解决</span>
+            <strong class="admin-stat-value" data-stat="resolved">0</strong>
+            <span class="admin-stat-note">已处理完成</span>
+          </article>
+
+          <article class="admin-stat admin-stat--rate">
+            <span class="admin-stat-label">解决率</span>
+            <strong class="admin-stat-value" data-stat="rate">0%</strong>
+            <span class="admin-stat-note">已解决 / 全部问题</span>
+          </article>
+        </div>
+
+        <!-- 图表 -->
+        <div class="admin-charts">
+          <section class="chart-card">
+            <h2 class="chart-title">状态占比 <small>全部问题</small></h2>
+            <div class="chart-donut-body">
+              <div class="donut" id="donut" role="img" aria-label="问题状态占比环形图">
+                <div class="donut-center">
+                  <strong class="donut-total" id="donutTotal">0</strong>
+                  <span class="donut-label">全部问题</span>
+                </div>
+              </div>
+              <ul class="donut-legend" id="donutLegend"></ul>
+            </div>
+          </section>
+
+          <section class="chart-card">
+            <h2 class="chart-title">分类分布 <small>数量 / 占比</small></h2>
+            <div class="bar-list" id="barList"></div>
+          </section>
+        </div>
+
+        <!-- 问题总表 -->
+        <section class="admin-table-card">
+          <div class="admin-table-head">
+            <div>
+              <h2>问题总表</h2>
+              <p id="tableMeta">共 0 条问题 · 按上报时间倒序</p>
+            </div>
+            <button class="btn btn-light btn-sm" id="resetDemoBtn" type="button">重置演示数据</button>
+          </div>
+
+          <div class="admin-filter">
+            <div class="admin-filter-row">
+              <span class="filter-label">状态</span>
+              <div class="chip-group" id="adminStatusFilters" role="group" aria-label="按状态筛选">
+                <button class="chip is-active" type="button" data-status="all" aria-pressed="true">全部</button>
+                <button class="chip" type="button" data-status="pending" aria-pressed="false">待认领</button>
+                <button class="chip" type="button" data-status="claimed" aria-pressed="false">处理中</button>
+                <button class="chip" type="button" data-status="resolved" aria-pressed="false">已解决</button>
+              </div>
+            </div>
+
+            <div class="admin-filter-row">
+              <span class="filter-label">分类</span>
+              <div class="chip-group" id="adminCategoryFilters" role="group" aria-label="按分类筛选">
+                <button class="chip is-active" type="button" data-category="all" aria-pressed="true">全部</button>
+                <button class="chip" type="button" data-category="road" aria-pressed="false">道路通行</button>
+                <button class="chip" type="button" data-category="facility" aria-pressed="false">设施损坏</button>
+                <button class="chip" type="button" data-category="clean" aria-pressed="false">环境卫生</button>
+                <button class="chip" type="button" data-category="light" aria-pressed="false">照明</button>
+                <button class="chip" type="button" data-category="other" aria-pressed="false">其它</button>
+              </div>
+            </div>
+          </div>
+
+          <table class="admin-table" id="adminTable">
+            <thead>
+              <tr>
+                <th scope="col">标题</th>
+                <th scope="col">分类</th>
+                <th scope="col">状态</th>
+                <th scope="col">地点</th>
+                <th scope="col">上报时间</th>
+                <th scope="col">上报人</th>
+                <th scope="col">评论</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+
+          <div class="empty-state admin-empty" id="adminEmpty" hidden>
+            <span class="empty-emoji" aria-hidden="true">📋</span>
+            <p class="empty-title">暂无符合条件的问题</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo logo--footer">
+            <span class="logo-mark">暖</span>
+            <span class="logo-text">
+              暖邻通
+              <small>社区公共服务</small>
+            </span>
+          </div>
+          <p class="footer-desc">
+            一个公益性质的社区公共服务平台。居民拍照上报，热心人和工人认领解决，政府端查看督办，让公共问题有始有终。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>快速入口</h3>
+          <a href="index.html">首页</a>
+          <a href="page-square.html">问题广场</a>
+          <a href="report.html">我要上报</a>
+          <a href="admin.html">政府视角</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>关于平台</h3>
+          <p>纯公益 · 不收费</p>
+          <p>无需注册即可体验</p>
+          <p>数据仅存于本地浏览器</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 暖邻通 · 公益社区服务</span>
+        <span>邻里守望，温暖同行</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

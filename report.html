@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我要上报 · 暖邻通</title>
+  <meta name="description" content="暖邻通我要上报：拍下照片、填清位置，把社区公共问题交给愿意搭把手的邻居。" />
+  <meta name="theme-color" content="#C8161D" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="暖邻通首页">
+        <span class="logo-mark">暖</span>
+        <span class="logo-text">
+          暖邻通
+          <small>社区公共服务</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="page-square.html">问题广场</a>
+        <a class="nav-link is-active" href="report.html" aria-current="page">我要上报</a>
+        <a class="nav-link nav-link--outline" href="admin.html">政府视角</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 页头 -->
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">我要上报</span>
+        </nav>
+        <h1>我要上报</h1>
+        <p>拍一张照片，把问题交给愿意搭把手的邻居</p>
+      </div>
+    </section>
+
+    <!-- 上报表单 -->
+    <section class="report">
+      <div class="container">
+        <div class="report-wrap">
+          <div class="form-card">
+            <div class="form-head">
+              <span class="form-head-icon" aria-hidden="true">📝</span>
+              <div>
+                <h2>填写问题信息</h2>
+                <p>带 <em>*</em> 的为必填项，描述越具体越容易被认领</p>
+              </div>
+            </div>
+
+            <form class="report-form" id="reportForm" novalidate>
+              <!-- 标题 -->
+              <div class="field">
+                <label class="field-label" for="issueTitle">问题标题 <em>*</em></label>
+                <input
+                  class="form-input"
+                  id="issueTitle"
+                  name="title"
+                  type="text"
+                  maxlength="40"
+                  placeholder="一句话说清问题，例如：建设路口共享单车堵住人行道"
+                  autocomplete="off"
+                />
+                <p class="field-error" id="titleError">请填写问题标题</p>
+              </div>
+
+              <!-- 分类 -->
+              <div class="field">
+                <span class="field-label">问题分类 <em>*</em></span>
+                <div class="cat-options" id="categoryGroup" role="radiogroup" aria-label="问题分类">
+                  <label class="cat-option">
+                    <input type="radio" name="category" value="道路通行" />
+                    <span>道路通行</span>
+                  </label>
+                  <label class="cat-option">
+                    <input type="radio" name="category" value="设施损坏" />
+                    <span>设施损坏</span>
+                  </label>
+                  <label class="cat-option">
+                    <input type="radio" name="category" value="环境卫生" />
+                    <span>环境卫生</span>
+                  </label>
+                  <label class="cat-option">
+                    <input type="radio" name="category" value="照明" />
+                    <span>照明</span>
+                  </label>
+                  <label class="cat-option">
+                    <input type="radio" name="category" value="其它" />
+                    <span>其它</span>
+                  </label>
+                </div>
+                <p class="field-error" id="categoryError">请选择问题分类</p>
+              </div>
+
+              <!-- 位置 -->
+              <div class="field">
+                <label class="field-label" for="issueLocation">详细位置 <em>*</em></label>
+                <input
+                  class="form-input"
+                  id="issueLocation"
+                  name="location"
+                  type="text"
+                  maxlength="60"
+                  placeholder="例如：育才路 12 号小区门口 · 东侧人行道"
+                  autocomplete="off"
+                />
+                <p class="field-error" id="locationError">请填写详细位置</p>
+              </div>
+
+              <!-- 描述 -->
+              <div class="field">
+                <label class="field-label" for="issueDesc">问题描述 <em>*</em></label>
+                <textarea
+                  class="form-input form-textarea"
+                  id="issueDesc"
+                  name="description"
+                  rows="5"
+                  maxlength="300"
+                  placeholder="说说具体情况：什么时候发现的、影响了谁、有多严重"
+                ></textarea>
+                <div class="field-foot">
+                  <span class="field-hint">越具体，越容易被认领解决</span>
+                  <span class="char-count" id="descCount">0 / 300</span>
+                </div>
+                <p class="field-error" id="descError">请填写问题描述</p>
+              </div>
+
+              <!-- 照片 -->
+              <div class="field" id="photoField">
+                <span class="field-label">现场照片</span>
+                <div class="photo-grid" id="photoGrid" hidden></div>
+                <div class="photo-actions">
+                  <label class="btn btn-light btn-photo" for="photoInput">
+                    <span aria-hidden="true">🖼️</span>选择照片
+                  </label>
+                  <input class="visually-hidden" id="photoInput" type="file" accept="image/*" multiple />
+                  <label class="btn btn-light btn-photo" for="cameraInput">
+                    <span aria-hidden="true">📷</span>拍照上传
+                  </label>
+                  <input class="visually-hidden" id="cameraInput" type="file" accept="image/*" capture="environment" />
+                </div>
+                <p class="field-hint photo-hint">支持 JPG / PNG，最多 6 张，单张不超过 5MB</p>
+                <p class="field-error" id="photoError"></p>
+              </div>
+
+              <!-- 昵称 -->
+              <div class="field">
+                <label class="field-label" for="reporterName">上报人昵称</label>
+                <input
+                  class="form-input"
+                  id="reporterName"
+                  name="reporter"
+                  type="text"
+                  maxlength="20"
+                  placeholder="热心市民（选填）"
+                  autocomplete="nickname"
+                />
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary btn-lg" id="submitBtn" type="submit">提交上报</button>
+                <p class="form-tip">提交后会进入问题广场，等待热心街坊或工人认领</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo logo--footer">
+            <span class="logo-mark">暖</span>
+            <span class="logo-text">
+              暖邻通
+              <small>社区公共服务</small>
+            </span>
+          </div>
+          <p class="footer-desc">
+            一个公益性质的社区公共服务平台。居民拍照上报，热心人和工人认领解决，政府端查看督办，让公共问题有始有终。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>快速入口</h3>
+          <a href="index.html">首页</a>
+          <a href="page-square.html">问题广场</a>
+          <a href="report.html">我要上报</a>
+          <a href="admin.html">政府视角</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>关于平台</h3>
+          <p>纯公益 · 不收费</p>
+          <p>无需注册即可体验</p>
+          <p>数据仅存于本地浏览器</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 暖邻通 · 公益社区服务</span>
+        <span>邻里守望，温暖同行</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
